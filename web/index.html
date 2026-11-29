@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stugym · Agencia de edición de video</title>
+<meta name="description" content="Agencia de edición de video para agencias de marketing, producción y contenido. Un equipo de editores con un sistema detrás: entregas a tiempo y un solo contacto.">
+<meta property="og:title" content="Stugym · Agencia de edición de video">
+<meta property="og:description" content="Tu agencia vende contenido. Nosotros lo editamos.">
+<meta property="og:image" content="a/logo-st-black.png">
+<meta name="theme-color" content="#f4f4f4">
+<link rel="icon" href="a/logo-st-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f4f4;color:#0a0a0a;font-family:'Inter Tight',Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}section[id]{scroll-margin-top:80px}em{font-style:italic}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes ld{0%{width:6%}70%,100%{width:100%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,10,10,.35)}70%,100%{box-shadow:0 0 0 8px rgba(10,10,10,0)}}
+@keyframes swap{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.in{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}.d5{animation-delay:.6s}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:600;font-size:16px;padding:16px 28px;min-height:44px;transition:transform .2s ease}.btn:hover{transform:translateY(-2px)}
+.dk{background:#0a0a0a;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.22)}.lt{background:#fff;color:#0a0a0a;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.tag{margin:0;display:inline-block;border:1px solid #d4d4d4;background:#fff;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.dark .tag{background:transparent;border-color:#333}
+h1,h2,h3{margin:0;font-weight:600}h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.sub{margin:0;font-size:18px;line-height:1.6;color:#404040}.dark .sub{color:#a3a3a3}
+header{position:sticky;top:0;z-index:20;background:rgba(244,244,244,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.02em}.logo img{height:30px;width:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:15px;font-weight:500}nav .btn{padding:11px 20px;font-size:15px}
+@media (max-width:640px){nav a:not(.btn){display:none}}
+#inicio{padding-top:64px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.badge{display:inline-flex;align-items:center;gap:10px}.badge i{width:8px;height:8px;border-radius:50%;background:#0a0a0a;animation:pulse 2s ease-out infinite}
+h1{font-size:clamp(42px,7.4vw,96px);line-height:.98;letter-spacing:-.045em;max-width:1050px}h1 span{display:block}
+.lead{margin:0;font-size:clamp(17px,2vw,20px);line-height:1.55;color:#404040;max-width:620px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.proof{margin:-8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;font-weight:600;color:#404040}.proof em{color:#a3a3a3;font-style:normal}
+.panelwrap{position:relative;width:100%;max-width:980px;margin-top:36px;padding-bottom:64px}
+.chip{position:absolute;z-index:2;background:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:8px}
+.c1{right:-4px;top:-22px;animation:fl 6s ease-in-out infinite}.c2{left:-4px;bottom:40px;animation:fl 7s ease-in-out 1.2s infinite}
+.panel{background:#0a0a0a;color:#fff;border-radius:28px;padding:22px;text-align:left;box-shadow:0 40px 80px rgba(0,0,0,.25)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 12px;border-bottom:1px solid #1f1f1f;font-size:15px;font-weight:600}.ph div{display:flex;align-items:center;gap:12px}.ph img{height:22px}.ph small{font-size:13px;color:#a3a3a3;font-weight:400}
+.qrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;padding:12px 6px;border-bottom:1px solid #161616}
+.qt{display:flex;flex-direction:column;gap:2px;min-width:0}.qt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qt span{font-size:13px;color:#8a8a8a}
+.qs{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#d4d4d4}.qs .done{color:#fff}
+.bar{height:4px;border-radius:999px;background:#1f1f1f;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:999px}
+.st-load{animation:ld 3.2s cubic-bezier(.4,0,.2,1) infinite}.st-load2{animation:ld 4.4s cubic-bezier(.4,0,.2,1) .6s infinite}
+.mq{background:#0a0a0a;color:#fff;overflow:hidden;padding:22px 0}.mq div{display:flex;width:max-content;gap:48px;font-size:20px;font-weight:500;white-space:nowrap;animation:mq 38s linear infinite}.mq span{display:inline-flex;gap:48px}.mq em{color:#525252;font-style:normal}
+#sistema{padding:120px 24px;display:flex;flex-direction:column;align-items:center;gap:48px}#sistema .head{max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;width:100%}
+.card{background:#fff;border-radius:24px;padding:24px;display:flex;gap:18px;align-items:flex-start;transition:transform .3s}.card:hover{transform:translateY(-4px)}
+.card .ic{flex:none;width:52px;height:52px;border-radius:16px;background:#f4f4f4;display:flex;align-items:center;justify-content:center}
+.card h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}.card p{margin:0;font-size:15px;line-height:1.5;color:#525252}
+.card.bk{background:#0a0a0a;color:#fff}.card.bk .ic{background:#1f1f1f}.card.bk p{color:#a3a3a3}
+.scroller{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 24px;scroll-padding-left:24px;scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+.scroller>.reel:first-child{margin-left:auto}.scroller>.reel:last-child{margin-right:auto}
+.reel{flex:none;height:460px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0a0a0a;scroll-snap-align:start;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.reel video{display:block;width:100%;height:100%;object-fit:cover;background:#0a0a0a}
+.mcol{aspect-ratio:auto;display:flex;flex-direction:column;gap:12px;background:transparent;box-shadow:none;overflow:visible}
+.mi{position:relative;height:calc((100% - 12px)/2);aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.pill{position:absolute;left:12px;top:12px;background:#fff;color:#0a0a0a;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.15);pointer-events:none}.pill.dark{background:#0a0a0a;color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.reel{height:380px}.mcol{height:auto;width:calc(100vw - 48px)}.mi{height:auto;width:100%}}
+.hint{margin:-16px 0 0;text-align:center;font-size:13px;color:#737373}
+#portafolio,#testimonios{display:flex;flex-direction:column;gap:32px}#portafolio{padding-bottom:110px}#testimonios{padding-bottom:120px}
+.dark{background:#000;color:#fff;border-radius:40px 40px 0 0}
+#semana{max-width:1100px;margin:0 auto;padding:72px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:center}
+#semana .tx{display:flex;flex-direction:column;gap:16px;align-items:flex-start}#semana h2{font-size:clamp(32px,4.5vw,54px)}#semana h2 em{color:#a3a3a3}
+.wk{background:#111;border:1px solid #222;border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#1a1a1a;border:0;border-radius:18px;padding:10px 12px 10px 18px;cursor:pointer;font:inherit;color:#fff;min-height:52px;width:100%;font-size:16px;font-weight:600}
+.trk{position:relative;width:64px;height:36px;border-radius:999px;background:#333;transition:background .3s}.trk i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.on .trk{background:#fff}.on .trk i{background:#0a0a0a;transform:translateX(28px)}
+.days{display:flex;flex-direction:column;gap:8px}
+.day{display:flex;align-items:center;gap:12px;min-height:58px;border-radius:16px;padding:10px 16px;background:#1a1a1a;border:1px dashed #2e2e2e;transition:background .5s,border-color .5s}
+.day>b{width:40px;flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#737373}
+.day .sl{position:relative;flex:1;min-height:20px}.day .sl span{position:absolute;left:0;right:0;top:50%;font-size:15px;line-height:1.3;font-weight:500;transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1);transition-delay:inherit}
+.day .f{color:#a3a3a3;transform:translateY(-50%)}.day .s{color:#fff;opacity:0;transform:translateY(-10%)}
+.on .day{background:#262626;border:1px solid #333}.on .day.ok{background:#fff;border-color:#fff}.on .day.ok>b{color:#525252}.on .day.ok .s{color:#0a0a0a}
+.on .day .f{opacity:0;transform:translateY(-90%)}.on .day .s{opacity:1;transform:translateY(-50%)}
+.sum{display:flex;flex-direction:column;gap:4px;padding:8px 6px 4px}.sum b{font-size:26px;letter-spacing:-.03em;line-height:1.1}.sum span{font-size:15px;color:#a3a3a3}
+#como{max-width:1200px;margin:0 auto;padding:72px 20px 96px;display:flex;flex-direction:column;gap:32px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{position:relative;overflow:hidden;text-align:left;font:inherit;color:#8a8a8a;background:transparent;border:1px solid transparent;border-radius:16px;padding:14px 18px;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100%;transition:background .3s,color .3s}
+.step.act{color:#fff;background:#111;border-color:#262626}.step .n{display:flex;align-items:baseline;gap:12px}.step .n small{font-size:14px;color:#8a8a8a}.step .n b{font-size:18px;letter-spacing:-.02em}
+.step p{display:none;margin:0;font-size:14px;line-height:1.5;color:#a3a3a3;padding-left:30px}.step.act p{display:block;animation:swap .5s both}
+.step .pb{display:none;position:absolute;left:0;bottom:0;height:2px;width:100%;background:#1f1f1f}.step.act .pb{display:block}.step .pb i{display:block;height:100%;background:#fff;animation:fill 5s linear both}
+.stage{background:#111;border:1px solid #222;border-radius:24px;padding:18px;min-height:236px;display:flex;flex-direction:column;justify-content:center}
+.pane{display:none;flex-direction:column;gap:8px}.pane.act{display:flex;animation:swap .5s both}.pane>small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a}
+.box{background:#1a1a1a;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.ok i{width:20px;height:20px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;margin-right:10px}
+.done-p{align-items:center;text-align:center;gap:14px}.done-p .big{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+#equipo{padding:120px 24px;display:flex;flex-direction:column;gap:48px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:1000px;width:100%;margin:0 auto}
+.tm{background:#fff;border-radius:20px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:3px;transition:transform .3s}.tm:hover{transform:translateY(-4px)}
+.tm img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#0a0a0a;margin-bottom:8px}.tm b{font-size:15px;padding:0 4px}.tm span{font-size:12.5px;line-height:1.35;color:#525252;padding:0 4px}
+.close{padding:120px 24px 90px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}.close img{height:64px}.close h2{font-size:clamp(40px,6vw,80px);line-height:1;max-width:900px}.close h2 em{color:#a3a3a3}
+footer{border-top:1px solid #1f1f1f}footer .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:28px;padding-bottom:28px;font-size:14px;color:#8a8a8a}footer span{display:flex;align-items:center;gap:10px}footer img{height:18px}footer div{display:flex;gap:24px}footer a{color:#a3a3a3}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;background:#0a0a0a;color:#fff;border:1px solid #2a2a2a;padding:14px 22px;box-shadow:0 14px 34px rgba(0,0,0,.3);font-size:15px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}.fab.show{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#inicio"><img src="a/logo-st-black.png" alt="Logo de Stugym" width="35" height="30">Stugym</a>
+<nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#portafolio">Portafolio</a><a href="#semana">Tu semana</a><a href="#como">Cómo funciona</a><a class="btn lt" href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener">Hablemos</a></nav>
+</div></header>
+
+<main>
+<section id="inicio" class="w">
+<p class="tag badge in"><i></i>Agencia de edición de video</p>
+<h1><span class="in d1">Tu agencia vende contenido.</span><span class="in d2">Nosotros <em>lo editamos.</em></span></h1>
+<p class="lead in d3">Un equipo de editores con un sistema detrás. Tú envías el material y recibes los videos listos para publicar, a tiempo y con un solo contacto.</p>
+<div class="ctas in d4"><a class="btn dk" href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Escríbenos por WhatsApp</a><a class="btn lt" href="#semana">Mira tu semana</a></div>
+<p class="proof in d4"><span>+75 clientes satisfechos</span><em aria-hidden="true">·</em><span>+100 videos por semana</span></p>
+<div class="panelwrap in d5">
+<div class="chip c1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Revisado antes de entregar</div>
+<div class="chip c2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Entregado a tiempo</div>
+<div class="panel"><div class="ph"><div><img src="a/logo-st.png" alt="" width="26" height="22">Entregas de esta semana</div><small>Vista de ejemplo</small></div><div class="qrow"><div class="qt"><b>Reel 14 · Lanzamiento</b><span>Cliente A</span></div><div class="qs"><span class="">En edición</span><div class="bar"><i class="st-load" style="width:60%"></i></div></div></div><div class="qrow"><div class="qt"><b>Reel 15 · Testimonio</b><span>Cliente A</span></div><div class="qs"><span class="">En revisión</span><div class="bar"><i class="st-load2" style="width:85%"></i></div></div></div><div class="qrow"><div class="qt"><b>Reel 9 · Tutorial</b><span>Cliente B</span></div><div class="qs"><span class="done">Entregado</span><div class="bar"><i class="" style="width:100%"></i></div></div></div><div class="qrow"><div class="qt"><b>Reel 22 · Promo</b><span>Cliente C</span></div><div class="qs"><span class="done">Entregado</span><div class="bar"><i class="" style="width:100%"></i></div></div></div><div class="qrow"><div class="qt"><b>Reel 3 · Detrás de escena</b><span>Cliente D</span></div><div class="qs"><span class="">En edición</span><div class="bar"><i class="st-load" style="width:40%"></i></div></div></div></div>
+</div>
+</section>
+
+<section class="mq" aria-label="Lo que garantizamos"><div><span>Entregas a tiempo<em aria-hidden="true">✦</em></span><span>Un solo contacto<em aria-hidden="true">✦</em></span><span>Equipo de editores<em aria-hidden="true">✦</em></span><span>Revisión de calidad<em aria-hidden="true">✦</em></span><span>De 4 a 300 videos al mes<em aria-hidden="true">✦</em></span><span>Especialistas en agencias<em aria-hidden="true">✦</em></span><span>Entregas a tiempo<em aria-hidden="true">✦</em></span><span>Un solo contacto<em aria-hidden="true">✦</em></span><span>Equipo de editores<em aria-hidden="true">✦</em></span><span>Revisión de calidad<em aria-hidden="true">✦</em></span><span>De 4 a 300 videos al mes<em aria-hidden="true">✦</em></span><span>Especialistas en agencias<em aria-hidden="true">✦</em></span></div></section>
+
+<section id="sistema" class="w">
+<div class="head rv"><p class="tag">Sistema</p><h2>No necesitas un editor. Necesitas <em>olvidarte de la edición.</em></h2><p class="sub">Delegas la edición de tus clientes en nosotros y el problema deja de existir. Sin perseguir a nadie, sin depender de una sola persona.</p></div>
+<div class="cards">
+<div class="card rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8.2 4.7 2 5.5 5.4"/></svg></span><div><h3>Un equipo, no una persona</h3><p>Si alguien falta, otro editor toma tus videos. Tu agencia nunca se detiene.</p></div></div>
+<div class="card rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"><path d="M5 20V14M10 20V10M15 20V7M20 20V4"/></svg></span><div><h3>Crece cuando tú creces</h3><p>De 4 a 300 videos al mes, con el mismo contacto y el mismo estándar.</p></div></div>
+<div class="card bk rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><h3>Factura más sin contratar a nadie</h3><p>Acepta más clientes sin sumar editores a tu equipo ni horas a tu semana. La capacidad la ponemos nosotros.</p></div></div>
+</div>
+</section>
+
+<section id="portafolio" aria-label="Portafolio">
+<div class="w head rv"><p class="tag">Portafolio</p><h2>Algunos de <em>nuestros trabajos.</em></h2></div>
+<div class="scroller"><div class="reel"><video data-auto data-src="a/p1.mp4" poster="a/p1.jpg" muted loop playsinline preload="none" aria-label="Video de ejemplo editado por Stugym"></video></div><div class="reel"><video data-auto data-src="a/p2.mp4" poster="a/p2.jpg" muted loop playsinline preload="none" aria-label="Video de ejemplo editado por Stugym"></video></div><div class="reel"><video data-auto data-src="a/p3.mp4" poster="a/p3.jpg" muted loop playsinline preload="none" aria-label="Video de ejemplo editado por Stugym"></video></div><div class="reel"><video data-auto data-src="a/p4.mp4" poster="a/p4.jpg" muted loop playsinline preload="none" aria-label="Video de ejemplo editado por Stugym"></video></div><div class="reel mcol"><div class="mi"><video data-auto data-src="a/p5.mp4" poster="a/p5.jpg" muted loop playsinline preload="none" aria-label="Ejemplo de motion graphics"></video><span class="pill dark">Motion graphics</span></div><div class="mi"><video data-auto data-src="a/p6.mp4" poster="a/p6.jpg" muted loop playsinline preload="none" aria-label="Ejemplo de motion graphics"></video></div></div></div>
+<p class="hint">Desliza para ver más →</p>
+</section>
+
+<div class="dark">
+<section id="semana">
+<div class="tx rv"><p class="tag">Tu semana</p><h2>Así se ve tu semana <em id="calT">con un freelancer.</em></h2><p class="sub">Toca el interruptor.</p></div>
+<div class="wk rv" id="wk">
+<button type="button" class="sw" role="switch" aria-checked="false" id="sw"><span id="swl">Con un freelancer</span><span class="trk" aria-hidden="true"><i></i></span></button>
+<div class="days">
+<div class="day" style="transition-delay:0ms"><b>Lun</b><span class="sl"><span class="f">Explicarle tu estilo a un editor nuevo</span><span class="s">Llamada con un cliente nuevo</span></span></div>
+<div class="day" style="transition-delay:70ms"><b>Mar</b><span class="sl"><span class="f">“¿Ya está el video?”</span><span class="s">Cerrar una propuesta</span></span></div>
+<div class="day ok" style="transition-delay:140ms"><b>Mié</b><span class="sl"><span class="f">Corregir los subtítulos tú mismo</span><span class="s">✓ Videos revisados y listos</span></span></div>
+<div class="day ok" style="transition-delay:210ms"><b>Jue</b><span class="sl"><span class="f">Avisarle al cliente que hay retraso</span><span class="s">✓ Entregas a tiempo</span></span></div>
+<div class="day" style="transition-delay:280ms"><b>Vie</b><span class="sl"><span class="f">Buscar otro editor</span><span class="s">Sumar un cliente nuevo</span></span></div>
+</div>
+<div class="sum"><b id="calB">5 días, 5 problemas de edición</b><span id="calS">Y ninguno te acerca a un cliente nuevo.</span></div>
+<a class="btn lt" href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Quiero empezar</a>
+</div>
+</section>
+
+<section id="como">
+<div class="head rv"><p class="tag">Cómo funciona</p><h2 style="max-width:820px">Del material en bruto al video publicado.</h2><p class="sub">Cuatro pasos. Tú solo haces el primero.</p></div>
+<div class="cg">
+<div class="steps" id="steps">
+<button type="button" class="step act"><span class="n"><small>01</small><b>Envías el material</b></span><p>Subes el material en bruto de tus clientes y nos indicas el estilo. Nada más.</p><span class="pb"><i></i></span></button>
+<button type="button" class="step"><span class="n"><small>02</small><b>Asignamos el equipo</b></span><p>Repartimos tus videos entre editores entrenados en tu estilo.</p><span class="pb"><i></i></span></button>
+<button type="button" class="step"><span class="n"><small>03</small><b>Revisamos la calidad</b></span><p>Cada video pasa una revisión antes de llegar a ti.</p><span class="pb"><i></i></span></button>
+<button type="button" class="step"><span class="n"><small>04</small><b>Recibes a tiempo</b></span><p>Los videos llegan listos para publicar, todas las semanas, sin retrasos.</p><span class="pb"><i></i></span></button>
+</div>
+<div class="stage" id="stage">
+<div class="pane act"><small>Nuevo envío</small><div class="box" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;font-size:15px"><b>material_cliente.zip</b><span style="color:#8a8a8a">12 archivos</span></div><div class="bar" style="height:6px"><i class="st-load"></i></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="box" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="color:#8a8a8a;font-size:13px">Estilo</span><b>El de tu marca</b></div><div class="box" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="color:#8a8a8a;font-size:13px">Entrega</span><b>Fecha fija</b></div></div></div>
+<div class="pane"><small>Asignación del equipo</small><div class="box"><b>Reel 1</b><span style="color:#d4d4d4">✓ Asignado</span></div><div class="box"><b>Reel 2</b><span style="color:#d4d4d4">✓ Asignado</span></div><div class="box"><b>Reel 3</b><span style="color:#d4d4d4">✓ Asignado</span></div><div class="box"><b>Reel 4</b><span style="color:#d4d4d4">✓ Asignado</span></div></div>
+<div class="pane"><small>Revisión de calidad</small><div class="box ok" style="justify-content:flex-start"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Cortes y ritmo</div><div class="box ok" style="justify-content:flex-start"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Subtítulos sin errores</div><div class="box ok" style="justify-content:flex-start"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Estilo de la marca</div><div class="box ok" style="justify-content:flex-start"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>Formato y resolución</div></div>
+<div class="pane done-p"><span class="big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><b style="font-size:24px">Entregado</b><span style="color:#a3a3a3">Tus videos, listos para publicar.</span></div>
+</div>
+</div>
+</section>
+</div>
+
+<section id="equipo" class="w">
+<div class="head rv"><p class="tag">El equipo</p><h2>Personas reales detrás de <em>cada entrega.</em></h2></div>
+<div class="team"><div class="tm rv"><img src="a/e-mateo.jpg" alt="Foto de Mateo Samanon" width="400" height="500" loading="lazy" decoding="async"><b>Mateo Samanon</b><span>Founder & CEO</span></div><div class="tm rv"><img src="a/e-tomas.jpg" alt="Foto de Tomás Quiroga" width="400" height="500" loading="lazy" decoding="async"><b>Tomás Quiroga</b><span>Especialista en performance & growth marketing</span></div><div class="tm rv"><img src="a/e-matias.jpg" alt="Foto de Matías Dagostino" width="400" height="500" loading="lazy" decoding="async"><b>Matías Dagostino</b><span>Especialista en edición con IA & motion graphics</span></div><div class="tm rv"><img src="a/e-alex.jpg" alt="Foto de Alex Tobar" width="400" height="500" loading="lazy" decoding="async"><b>Alex Tobar</b><span>Especialista en retención & ritmo de edición</span></div><div class="tm rv"><img src="a/e-carmela.jpg" alt="Foto de Carmela Uriarte" width="400" height="500" loading="lazy" decoding="async"><b>Carmela Uriarte</b><span>Especialista en storytelling & narrativa audiovisual</span></div><div class="tm rv"><img src="a/e-esteban.jpg" alt="Foto de Esteban Muñoz" width="400" height="500" loading="lazy" decoding="async"><b>Esteban Muñoz</b><span>Especialista en edición dinámica & motion graphics</span></div></div>
+</section>
+
+<section id="testimonios" aria-label="Testimonios">
+<div class="w head rv"><p class="tag">Testimonios</p><h2>Lo que dicen <em>nuestros clientes.</em></h2><p class="sub" style="font-size:17px;color:#525252">Dale al play y escúchalos.</p></div>
+<div class="scroller"><div class="reel tst"><video src="a/t-marcos.mp4" poster="a/t-marcos.jpg" controls playsinline preload="none" aria-label="Testimonio de Marcos"></video><span class="pill">Marcos</span></div><div class="reel tst"><video src="a/t-lara.mp4" poster="a/t-lara.jpg" controls playsinline preload="none" aria-label="Testimonio de Lara"></video><span class="pill">Lara</span></div><div class="reel tst"><video src="a/t-esneider.mp4" poster="a/t-esneider.jpg" controls playsinline preload="none" aria-label="Testimonio de Esneider"></video><span class="pill">Esneider</span></div><div class="reel tst"><video src="a/t-alex.mp4" poster="a/t-alex.jpg" controls playsinline preload="none" aria-label="Testimonio de Alex"></video><span class="pill">Alex</span></div><div class="reel tst"><video src="a/t-alvaro.mp4" poster="a/t-alvaro.jpg" controls playsinline preload="none" aria-label="Testimonio de Álvaro"></video><span class="pill">Álvaro</span></div><div class="reel tst"><video src="a/t-marlon.mp4" poster="a/t-marlon.jpg" controls playsinline preload="none" aria-label="Testimonio de Marlon"></video><span class="pill">Marlon</span></div></div>
+</section>
+
+<section class="dark">
+<div class="close"><img class="rv" src="a/logo-st.png" alt="" width="75" height="64"><h2 class="rv">Tu próximo video ya puede estar <em>en edición.</em></h2><p class="sub rv" style="max-width:560px">Cuéntanos cuántos videos gestionas y te preparamos una propuesta a medida.</p><a class="btn lt rv" href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener">Hablemos por WhatsApp</a></div>
+<footer><div class="w"><span><img src="a/logo-st.png" alt="" width="21" height="18">© 2026 Stugym · Agencia de edición de video</span><div><a href="https://www.instagram.com/stugym" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@stugym" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
+</section>
+</main>
+<a class="btn fab" id="fab" href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Hablemos</a>
+<script>
+(function(){
+var wk=document.getElementById('wk'),sw=document.getElementById('sw');
+sw.addEventListener('click',function(){var on=!wk.classList.contains('on');wk.classList.toggle('on',on);sw.setAttribute('aria-checked',on);
+document.getElementById('swl').textContent=on?'Con Stugym':'Con un freelancer';document.getElementById('calT').textContent=on?'con Stugym.':'con un freelancer.';
+document.getElementById('calB').textContent=on?'0 problemas de edición':'5 días, 5 problemas de edición';document.getElementById('calS').textContent=on?'Tu semana vuelve a ser tuya.':'Y ninguno te acerca a un cliente nuevo.';});
+var steps=[].slice.call(document.querySelectorAll('.step')),panes=[].slice.call(document.querySelectorAll('.pane')),cur=0,locked=false;
+function go(i){cur=i;steps.forEach(function(s,k){s.classList.toggle('act',k===i);s.setAttribute('aria-pressed',k===i)});panes.forEach(function(p,k){p.classList.toggle('act',k===i)});}
+steps.forEach(function(s,k){s.addEventListener('click',function(){locked=true;go(k)})});
+setInterval(function(){if(!locked)go((cur+1)%4)},5000);
+var fab=document.getElementById('fab');function sc(){fab.classList.toggle('show',(window.scrollY||0)>600)}window.addEventListener('scroll',sc,{passive:true});sc();
+var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
+function play(v){if(!v.src)v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:'200px'});vids.forEach(function(v){io.observe(v)})}else vids.forEach(play);
+document.querySelectorAll('video[controls]').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video[controls]').forEach(function(o){if(o!==v)o.pause()})})});
+})();
+</script>
+</body>
+</html>
