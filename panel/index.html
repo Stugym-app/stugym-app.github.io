@@ -74,6 +74,13 @@ input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;backg
 .lead textarea{grid-column:1/-1;border:1px solid #eee;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:#fafafa;resize:vertical;min-height:42px}
 .late{color:#b91c1c!important}
 .search{max-width:260px}
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.fs{background:#0a0a0a;color:#fff;border-radius:20px;padding:16px;position:relative}
+.fs small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.fs b{display:block;font-size:32px;letter-spacing:-.04em;margin-top:6px;line-height:1.1}
+.fs span{display:block;font-size:12.5px;color:#a3a3a3;margin-top:4px}
+.fs:nth-child(1){background:#262626}.fs:nth-child(2){background:#1c1c1c}.fs:nth-child(3){background:#141414}.fs:nth-child(4){background:#0d0d0d}.fs:nth-child(5){background:#fff;color:#0a0a0a}.fs:nth-child(5) span{color:#525252}
+@media (max-width:760px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}.fs:nth-child(5){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -100,6 +107,7 @@ input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;backg
     <span class="live"><i></i><span id="upd">Actualizando…</span></span>
   </div>
 
+  <div class="funnel" id="funnel"></div>
   <section id="v-web">
     <div class="grid kpis">
       <div class="card dk k"><small>En la web ahora</small><b id="kNow">0</b><span>personas en este momento</span></div>
@@ -152,7 +160,7 @@ input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;backg
       <div class="card k"><small>Gasto en publicidad</small><b id="aG">$0</b><span id="aD">0 días cargados</span></div>
       <div class="card k"><small>Costo por clic</small><b id="aCpc">—</b><span id="aCtr">CTR —</span></div>
       <div class="card k"><small>Costo por WhatsApp</small><b id="aCpw">—</b><span id="aW">0 desde TikTok</span></div>
-      <div class="card k"><small>CPM</small><b id="aCpm">—</b><span>cada 1.000 impresiones</span></div>
+      <div class="card k"><small>Costo por lead</small><b id="aCpl">—</b><span>por cada persona que te escribió</span></div><div class="card k"><small>Costo por cliente</small><b id="aCpcl">—</b><span id="aCpm2">CPM —</span></div>
       <div class="card k"><small>Ingresos</small><b id="aI">$0</b><span id="aIc">0 clientes</span></div>
       <div class="card k"><small>Retorno (ROAS)</small><b id="aR">—</b><span>por cada $1 en anuncios</span></div>
     </div>
@@ -215,10 +223,18 @@ var busy=false,last=null;
 async function load(){if(busy)return;busy=true;try{
   var r=await sb.rpc('panel_resumen',{p_desde:desde().toISOString(),p_por_hora:rng==='hoy'});
   if(r.error)throw r.error;last=r.data;
-  if(view==='web')await renderWeb(r.data);else if(view==='ads')await renderAds(r.data);else await renderLeads();
+  await renderFunnel(r.data);if(view==='web')await renderWeb(r.data);else if(view==='ads')await renderAds(r.data);else await renderLeads();
   $('upd').textContent='Actualizado '+new Date().toLocaleTimeString('es-AR');
 }catch(e){$('upd').textContent='Sin conexión, reintentando…'}busy=false}
 
+var FUN={};
+async function renderFunnel(d){var since=desde().toISOString();
+  var l=await sb.from('leads').select('estado,creado').gte('creado',since);var L=l.data||[];
+  var llam=L.filter(function(x){return['llamada_agendada','llamada_hecha','por_cerrar','cliente'].includes(x.estado)}).length;
+  var cer=L.filter(function(x){return x.estado==='cliente'}).length;
+  FUN={vis:d.visitas,wa:d.whatsapp,esc:L.length,llam:llam,cer:cer};
+  var st=[['Visitas',d.visitas,null,'entraron a la web'],['Tocaron WhatsApp',d.whatsapp,d.visitas,'de las visitas'],['Te escribieron',L.length,d.whatsapp,'de los que tocaron'],['Llamada',llam,L.length,'de los que escribieron'],['Cerrados',cer,llam,'de las llamadas']];
+  $('funnel').innerHTML=st.map(function(x){return '<div class="fs"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+(x[2]==null?x[3]:(x[2]?pct(x[1],x[2]):0)+'% '+x[3])+'</span></div>'}).join('')}
 async function renderWeb(d){
   $('kNow').textContent=d.ahora;$('kVis').textContent=d.visitas;$('kUni').textContent=d.unicos+' personas distintas';
   $('kTime').textContent=dur(d.tiempo_prom);$('kMed').textContent='mediana '+dur(d.tiempo_med);$('kScr').textContent=d.scroll_prom+'%';
@@ -260,7 +276,7 @@ async function renderAds(d){
   $('aG').textContent=ars(g);$('aD').textContent=A.length+(A.length===1?' día cargado':' días cargados');
   $('aCpc').textContent=cl?ars(g/cl):'—';$('aCtr').textContent='CTR '+(im?(cl/im*100).toFixed(2)+'%':'—');
   $('aCpw').textContent=d.whatsapp_tiktok?ars(g/d.whatsapp_tiktok):'—';$('aW').textContent=d.whatsapp_tiktok+' desde TikTok · '+d.visitas_tiktok+' visitas';
-  $('aCpm').textContent=im?ars(g/im*1000):'—';
+  $('aCpl').textContent=FUN.esc?ars(g/FUN.esc):'—';$('aCpcl').textContent=FUN.cer?ars(g/FUN.cer):'—';$('aCpm2').textContent='CPM '+(im?ars(g/im*1000):'—');
   $('aI').textContent=ars(inc);$('aIc').textContent=I.length+(I.length===1?' cliente':' clientes')+' · editores '+ars(cost);
   $('aR').textContent=g?(incAds/g).toFixed(1)+'x':'—';
   $('tA').innerHTML=A.map(function(x){return '<tr><td>'+x.fecha.split('-').reverse().join('/')+'</td><td>'+ars(x.gasto_ars)+'</td><td>'+(x.impresiones??'—')+'</td><td>'+(x.clics??'—')+'</td><td>'+(x.clics?ars(x.gasto_ars/x.clics):'—')+'</td><td>'+(x.conversiones??'—')+'</td><td><button class="x" data-del-a="'+x.fecha+'" title="Borrar">✕</button></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">Todavía no cargaste ningún día.</td></tr>';
