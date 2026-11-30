@@ -223,7 +223,7 @@ var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
 function play(v){if(!v.src)v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:'200px'});vids.forEach(function(v){io.observe(v)})}else vids.forEach(play);
 document.querySelectorAll('video[controls]').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video[controls]').forEach(function(o){if(o!==v)o.pause()})})});
-document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.addEventListener('click',function(){try{ttq.track('Contact',{content_name:(a.textContent||'WhatsApp').trim()});ttq.track('ClickButton',{content_name:'WhatsApp'})}catch(e){}})});
+document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.addEventListener('click',function(){if(/pangle/i.test(document.referrer))return;try{ttq.track('Contact',{content_name:(a.textContent||'WhatsApp').trim()});ttq.track('ClickButton',{content_name:'WhatsApp'})}catch(e){}})});
 })();
 </script>
 <script>
@@ -237,7 +237,7 @@ var t0=Date.now(),maxS=0,sec='inicio',q=new URLSearchParams(location.search);
 function t(){return Math.round((Date.now()-t0)/1000)}
 function send(tipo,dato,extra,beacon){var b={p_sid:sid,p_vid:vid,p_tipo:tipo,p_dato:dato||null,p_t:t(),p_scroll:maxS,p_seccion:sec};if(extra)for(var k in extra)b[k]=extra[k];
 try{fetch(U,{method:'POST',keepalive:!!beacon,headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
-var ref=document.referrer||'';var fuente=q.get('utm_source')||(/tiktok/i.test(ref)?'tiktok':/instagram/i.test(ref)?'instagram':/facebook|fb\./i.test(ref)?'facebook':/google/i.test(ref)?'google':ref?'otro':'directo');
+var ref=document.referrer||'';var fuente=/pangle/i.test(ref)?'pangle':q.get('utm_source')||(/tiktok/i.test(ref)?'tiktok':/instagram/i.test(ref)?'instagram':/facebook|fb\./i.test(ref)?'facebook':/google/i.test(ref)?'google':ref?'otro':'directo');
 var disp=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'movil':(/iPad|Tablet/i.test(navigator.userAgent)?'tablet':'escritorio');
 send('visita',location.pathname,{p_fuente:fuente,p_campania:q.get('utm_campaign'),p_ref:ref,p_disp:disp,p_pantalla:screen.width+'x'+screen.height,p_nuevo:nuevo});
 var marks=[25,50,75,100];window.addEventListener('scroll',function(){var h=document.documentElement,p=Math.min(100,Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100));if(p>maxS){maxS=p;while(marks.length&&p>=marks[0]){send('scroll',marks.shift()+'%')}}},{passive:true});
