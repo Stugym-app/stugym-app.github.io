@@ -61,6 +61,19 @@ input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;backg
 .err{color:#b91c1c;font-size:14px;min-height:18px}
 .hide{display:none!important}
 .empty{font-size:14px;color:#8a8a8a;padding:8px 0}
+.pipe{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.st{border:2px solid transparent;cursor:pointer;text-align:left;font:inherit}.st.sel{border-color:#0a0a0a}
+.st b{font-size:28px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)}
+.e-nuevo{background:#ffffff}.e-conversando{background:#bfdbfe}.e-llamada_agendada{background:#fde68a}.e-llamada_hecha{background:#fdba74}.e-por_cerrar{background:#fca5a5}.e-cliente{background:#86efac}.e-perdido{background:#d4d4d4}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:14px 0;border-top:1px solid #f0f0f0;align-items:start}
+.lead h4{margin:0;font-size:16px;letter-spacing:-.01em}.lead .meta{font-size:13px;color:#737373;margin-top:3px;line-height:1.5}
+.lead .meta a{color:#0a0a0a;font-weight:600;text-decoration:none}
+.lead .ctl{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.lead select,.lead input[type=date]{min-height:38px;padding:6px 10px;font-size:13px;border-radius:999px;width:auto;font-weight:600}
+.lead textarea{grid-column:1/-1;border:1px solid #eee;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:#fafafa;resize:vertical;min-height:42px}
+.late{color:#b91c1c!important}
+.search{max-width:260px}
 </style>
 </head>
 <body>
@@ -79,7 +92,7 @@ input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;backg
 <div id="app" class="hide">
 <header><div class="w">
   <div class="logo"><img src="../web/a/logo-st-black.png" alt="">Stugym <small>Panel</small></div>
-  <div class="tabs"><button class="tab on" data-v="web">Web en vivo</button><button class="tab" data-v="ads">Publicidad y ganancia</button><button class="tab ghost" id="out">Salir</button></div>
+  <div class="tabs"><button class="tab on" data-v="web">Web en vivo</button><button class="tab" data-v="leads">Leads</button><button class="tab" data-v="ads">Publicidad y ganancia</button><button class="tab ghost" id="out">Salir</button></div>
 </div></header>
 <main class="w">
   <div class="bar">
@@ -109,6 +122,25 @@ input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;backg
       <div class="card"><h3>Dispositivos</h3><div class="rows" id="dev"></div><h3 style="margin-top:22px">Testimonios reproducidos</h3><div class="rows" id="vid"></div></div>
     </div>
     <div class="card" style="margin-top:12px"><h3>Últimas visitas</h3><div class="tw"><table><thead><tr><th>Hora</th><th>Fuente</th><th>Dispositivo</th><th>Tiempo</th><th>Scroll</th><th>Llegó a</th><th>WhatsApp</th></tr></thead><tbody id="ses"></tbody></table></div></div>
+  </section>
+
+  <section id="v-leads" class="hide">
+    <div class="grid pipe" id="pipe"></div>
+    <div class="grid two">
+      <div class="card"><h3>Nuevo lead <small>cuando alguien te escribe</small></h3>
+        <form class="f" id="fl">
+          <label>Nombre<input name="nombre" required></label>
+          <label>Teléfono<input name="telefono" inputmode="tel" placeholder="+54 9 351…"></label>
+          <label>Código ref.<input name="codigo" maxlength="4" placeholder="A3F9" style="text-transform:uppercase"></label>
+          <label>Agencia<input name="agencia"></label>
+          <label>Videos/mes<input type="number" name="videos_mes" min="0"></label>
+          <button class="btn">Guardar</button>
+        </form>
+        <p class="hint" style="margin-top:10px">El código es el que aparece al final del mensaje de WhatsApp: "(ref. A3F9)". Con eso el panel sabe de qué anuncio vino y qué vio en la web.</p>
+      </div>
+      <div class="card"><h3>Para recontactar hoy</h3><div id="today"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3><span id="lt">Todos los leads</span><input class="search" id="lq" placeholder="Buscar…"></h3><div id="leads"></div></div>
   </section>
 
   <section id="v-ads" class="hide">
@@ -176,14 +208,14 @@ async function start(){var u=(await sb.auth.getSession()).data.session;if(!u){sh
 function show(ok){$('login').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);clearInterval(timer);if(ok)timer=setInterval(load,8000)}
 $('lf').addEventListener('submit',async function(e){e.preventDefault();$('lerr').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('lerr').textContent='Correo o contraseña incorrectos.';return}start()});
 $('out').addEventListener('click',async function(){await sb.auth.signOut();show(false)});
-document.querySelectorAll('.tab[data-v]').forEach(function(b){b.addEventListener('click',function(){view=b.dataset.v;document.querySelectorAll('.tab[data-v]').forEach(function(x){x.classList.toggle('on',x===b)});$('v-web').classList.toggle('hide',view!=='web');$('v-ads').classList.toggle('hide',view!=='ads');load()})});
+document.querySelectorAll('.tab[data-v]').forEach(function(b){b.addEventListener('click',function(){view=b.dataset.v;document.querySelectorAll('.tab[data-v]').forEach(function(x){x.classList.toggle('on',x===b)});$('v-web').classList.toggle('hide',view!=='web');$('v-ads').classList.toggle('hide',view!=='ads');$('v-leads').classList.toggle('hide',view!=='leads');$('rng').style.visibility=view==='leads'?'hidden':'visible';load()})});
 document.querySelectorAll('#rng .chip').forEach(function(b){b.addEventListener('click',function(){rng=b.dataset.r;document.querySelectorAll('#rng .chip').forEach(function(x){x.classList.toggle('on',x===b)});load()})});
 
 var busy=false,last=null;
 async function load(){if(busy)return;busy=true;try{
   var r=await sb.rpc('panel_resumen',{p_desde:desde().toISOString(),p_por_hora:rng==='hoy'});
   if(r.error)throw r.error;last=r.data;
-  if(view==='web')await renderWeb(r.data);else await renderAds(r.data);
+  if(view==='web')await renderWeb(r.data);else if(view==='ads')await renderAds(r.data);else await renderLeads();
   $('upd').textContent='Actualizado '+new Date().toLocaleTimeString('es-AR');
 }catch(e){$('upd').textContent='Sin conexión, reintentando…'}busy=false}
 
@@ -241,6 +273,40 @@ document.querySelectorAll('form.f input[type=date]').forEach(function(x){x.value
 function num(v){return v===''||v==null?null:+v}
 $('fa').addEventListener('submit',async function(e){e.preventDefault();var f=new FormData(e.target);var r=await sb.from('publicidad').upsert({fecha:f.get('fecha'),gasto_ars:num(f.get('gasto_ars')),impresiones:num(f.get('impresiones')),clics:num(f.get('clics')),conversiones:num(f.get('conversiones'))});if(r.error){alert('No se pudo guardar: '+r.error.message);return}e.target.reset();e.target.fecha.value=today();load()});
 $('fi').addEventListener('submit',async function(e){e.preventDefault();var f=new FormData(e.target);var r=await sb.from('ingresos').insert({fecha:f.get('fecha'),cliente:f.get('cliente'),monto_ars:num(f.get('monto_ars')),costo_ars:num(f.get('costo_ars'))||0,de_anuncios:f.get('de_anuncios')==='true'});if(r.error){alert('No se pudo guardar: '+r.error.message);return}e.target.reset();e.target.fecha.value=today();load()});
+var EST=[['nuevo','Nuevo'],['conversando','En conversación'],['llamada_agendada','Llamada agendada'],['llamada_hecha','Llamada hecha'],['por_cerrar','Por cerrar'],['cliente','Cliente'],['perdido','Perdido']];
+var ESTN={};EST.forEach(function(e){ESTN[e[0]]=e[1]});var filt=null,editing=false;
+function waLink(t){var n=String(t||'').replace(/\D/g,'');return n?'https://wa.me/'+n:null}
+function leadHtml(l){var wa=waLink(l.telefono);var late=l.proximo_contacto&&l.proximo_contacto<=today()&&!['cliente','perdido'].includes(l.estado);
+  var origen=l.fuente?('vino de '+esc(l.fuente)):'';var sinfo=l._s?(' · '+dur(l._s.duracion_s)+' en la web, llegó a '+esc(SECN[l._s.seccion_max]||'Inicio')):'';
+  return '<div class="lead" data-id="'+l.id+'"><div><h4><span class="dot e-'+l.estado+'"></span>'+esc(l.nombre)+(l.agencia?' <span style="font-weight:500;color:#737373">· '+esc(l.agencia)+'</span>':'')+'</h4>'+
+  '<div class="meta">'+(wa?'<a href="'+wa+'" target="_blank" rel="noopener">'+esc(l.telefono)+' ↗</a> · ':'')+(l.videos_mes?l.videos_mes+' videos/mes · ':'')+'entró '+new Date(l.creado).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+(l.codigo?' · ref. '+esc(l.codigo):'')+(origen?' · '+origen:'')+sinfo+'</div></div>'+
+  '<div class="ctl"><select data-f="estado" class="e-'+l.estado+'">'+EST.map(function(e){return '<option value="'+e[0]+'"'+(e[0]===l.estado?' selected':'')+'>'+e[1]+'</option>'}).join('')+'</select>'+
+  '<input type="date" data-f="proximo_contacto" value="'+(l.proximo_contacto||'')+'" title="Próximo contacto" class="'+(late?'late':'')+'"><button class="x" data-del-l="'+l.id+'" title="Borrar">✕</button></div>'+
+  '<textarea data-f="notas" placeholder="Notas: qué hablaron, qué le ofreciste, próximo paso…">'+esc(l.notas||'')+'</textarea></div>'}
+async function renderLeads(){if(editing)return;
+  var r=await sb.from('leads').select('*').order('creado',{ascending:false});var L=r.data||[];
+  var codes=L.filter(function(l){return l.sid}).map(function(l){return l.sid});var S={};
+  if(codes.length){var ss=await sb.from('web_sesiones').select('sid,duracion_s,seccion_max').in('sid',codes);(ss.data||[]).forEach(function(x){S[x.sid]=x})}
+  L.forEach(function(l){l._s=S[l.sid]});
+  var cnt={};L.forEach(function(l){cnt[l.estado]=(cnt[l.estado]||0)+1});
+  $('pipe').innerHTML=EST.map(function(e){return '<button class="card k st'+(filt===e[0]?' sel':'')+'" data-st="'+e[0]+'"><small><span class="dot e-'+e[0]+'"></span>'+e[1]+'</small><b>'+(cnt[e[0]]||0)+'</b></button>'}).join('');
+  var q=($('lq').value||'').toLowerCase();
+  var vis=L.filter(function(l){return(!filt||l.estado===filt)&&(!q||[l.nombre,l.agencia,l.telefono,l.codigo,l.notas].join(' ').toLowerCase().includes(q))});
+  $('lt').textContent=filt?ESTN[filt]+' ('+vis.length+')':'Todos los leads ('+vis.length+')';
+  $('leads').innerHTML=vis.length?vis.map(leadHtml).join(''):'<p class="empty">No hay leads acá todavía.</p>';
+  var td=L.filter(function(l){return l.proximo_contacto&&l.proximo_contacto<=today()&&!['cliente','perdido'].includes(l.estado)});
+  $('today').innerHTML=td.length?td.map(function(l){var wa=waLink(l.telefono);return '<div class="row"><span class="lb"><span class="dot e-'+l.estado+'"></span>'+esc(l.nombre)+' <span style="color:#8a8a8a">· '+ESTN[l.estado]+'</span></span><span class="v">'+(wa?'<a href="'+wa+'" target="_blank" rel="noopener" style="color:#0a0a0a">Escribir ↗</a>':'')+'</span></div>'}).join(''):'<p class="empty">Nadie para recontactar hoy.</p>'}
+$('pipe').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;filt=filt===b.dataset.st?null:b.dataset.st;renderLeads()});
+$('lq').addEventListener('input',function(){renderLeads()});
+$('leads').addEventListener('focusin',function(){editing=true});
+$('leads').addEventListener('focusout',function(){setTimeout(function(){editing=$('leads').contains(document.activeElement)},50)});
+$('leads').addEventListener('change',async function(e){var f=e.target.dataset.f;if(!f)return;var id=e.target.closest('.lead').dataset.id;var o={};o[f]=e.target.value||null;
+  var r=await sb.from('leads').update(o).eq('id',id);if(r&&r.error){alert('No se pudo guardar: '+r.error.message);return}if(f!=='notas'){editing=false;renderLeads()}});
+$('leads').addEventListener('click',async function(e){var b=e.target.closest('[data-del-l]');if(!b)return;if(!confirm('¿Borrar este lead?'))return;await sb.from('leads').delete().eq('id',b.dataset.delL);editing=false;renderLeads()});
+$('fl').addEventListener('submit',async function(e){e.preventDefault();var f=new FormData(e.target);var code=(f.get('codigo')||'').trim().toUpperCase()||null;var sess=null;
+  if(code){var s=await sb.from('web_sesiones').select('sid,fuente').eq('codigo',code).order('inicio',{ascending:false}).limit(1);sess=(s.data||[])[0]||null}
+  var r=await sb.from('leads').insert({nombre:f.get('nombre'),telefono:f.get('telefono')||null,agencia:f.get('agencia')||null,videos_mes:num(f.get('videos_mes')),codigo:code,sid:sess&&sess.sid,fuente:sess?sess.fuente:null});
+  if(r.error){alert('No se pudo guardar: '+r.error.message);return}if(code&&!sess)alert('Guardado. No encontré una visita con el código '+code+', así que quedó sin origen.');e.target.reset();editing=false;renderLeads()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load()});
 start();
 })();

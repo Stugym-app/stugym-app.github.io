@@ -234,6 +234,7 @@ var ls={},ss={};try{ls=localStorage;ss=sessionStorage}catch(e){}
 var nuevo=!(ls.stVid);var vid=ls.stVid||id();try{ls.stVid=vid}catch(e){}
 var sid=ss.stSid||id();try{ss.stSid=sid}catch(e){}
 var t0=Date.now(),maxS=0,sec='inicio',q=new URLSearchParams(location.search);
+var code=sid.slice(-4).toUpperCase();document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href=a.href.replace(encodeURIComponent('ustedes.'),encodeURIComponent('ustedes. (ref. '+code+')'))});
 function t(){return Math.round((Date.now()-t0)/1000)}
 function send(tipo,dato,extra,beacon){var b={p_sid:sid,p_vid:vid,p_tipo:tipo,p_dato:dato||null,p_t:t(),p_scroll:maxS,p_seccion:sec};if(extra)for(var k in extra)b[k]=extra[k];
 try{fetch(U,{method:'POST',keepalive:!!beacon,headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
