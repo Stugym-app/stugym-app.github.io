@@ -202,7 +202,7 @@ footer{border-top:1px solid #1f1f1f}footer .w{display:flex;flex-wrap:wrap;gap:16
 <div class="scroller"><div class="reel tst"><video src="a/t-marcos.mp4" poster="a/t-marcos.jpg" controls playsinline preload="none" aria-label="Testimonio de Marcos"></video><span class="pill">Marcos</span></div><div class="reel tst"><video src="a/t-lara.mp4" poster="a/t-lara.jpg" controls playsinline preload="none" aria-label="Testimonio de Lara"></video><span class="pill">Lara</span></div><div class="reel tst"><video src="a/t-esneider.mp4" poster="a/t-esneider.jpg" controls playsinline preload="none" aria-label="Testimonio de Esneider"></video><span class="pill">Esneider</span></div><div class="reel tst"><video src="a/t-alex.mp4" poster="a/t-alex.jpg" controls playsinline preload="none" aria-label="Testimonio de Alex"></video><span class="pill">Alex</span></div><div class="reel tst"><video src="a/t-alvaro.mp4" poster="a/t-alvaro.jpg" controls playsinline preload="none" aria-label="Testimonio de Álvaro"></video><span class="pill">Álvaro</span></div><div class="reel tst"><video src="a/t-marlon.mp4" poster="a/t-marlon.jpg" controls playsinline preload="none" aria-label="Testimonio de Marlon"></video><span class="pill">Marlon</span></div></div>
 </section>
 
-<section class="dark">
+<section class="dark" id="cierre">
 <div class="close"><img class="rv" src="a/logo-st.png" alt="" width="75" height="64"><h2 class="rv">Tu próximo video ya puede estar <em>en edición.</em></h2><p class="sub rv" style="max-width:560px">Cuéntanos cuántos videos gestionas y te preparamos una propuesta a medida.</p><a class="btn lt rv" href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener">Hablemos por WhatsApp</a></div>
 <footer><div class="w"><span><img src="a/logo-st.png" alt="" width="21" height="18">© 2026 Stugym · Agencia de edición de video</span><div><a href="https://www.instagram.com/stugym" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@stugym" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/5493517068418?text=%C2%A1Hola%2C%20Mateo!%20Vengo%20de%20la%20web%20de%20Stugym%20y%20quiero%20empezar%20a%20trabajar%20con%20ustedes." target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
 </section>
@@ -224,6 +224,31 @@ function play(v){if(!v.src)v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:'200px'});vids.forEach(function(v){io.observe(v)})}else vids.forEach(play);
 document.querySelectorAll('video[controls]').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video[controls]').forEach(function(o){if(o!==v)o.pause()})})});
 document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.addEventListener('click',function(){try{ttq.track('Contact',{content_name:(a.textContent||'WhatsApp').trim()});ttq.track('ClickButton',{content_name:'WhatsApp'})}catch(e){}})});
+})();
+</script>
+<script>
+(function(){
+var U='https://tlfxokwehkjihbzpclxz.supabase.co/rest/v1/rpc/web_registrar',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsZnhva3dlaGtqaWhienBjbHh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTI1NzMsImV4cCI6MjExMDY2ODU3M30.nWMQm3I3vrSM6LmWY2RaihQFxhy1MCDwpwsW32NbkU8';
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+var ls={},ss={};try{ls=localStorage;ss=sessionStorage}catch(e){}
+var nuevo=!(ls.stVid);var vid=ls.stVid||id();try{ls.stVid=vid}catch(e){}
+var sid=ss.stSid||id();try{ss.stSid=sid}catch(e){}
+var t0=Date.now(),maxS=0,sec='inicio',q=new URLSearchParams(location.search);
+function t(){return Math.round((Date.now()-t0)/1000)}
+function send(tipo,dato,extra,beacon){var b={p_sid:sid,p_vid:vid,p_tipo:tipo,p_dato:dato||null,p_t:t(),p_scroll:maxS,p_seccion:sec};if(extra)for(var k in extra)b[k]=extra[k];
+try{fetch(U,{method:'POST',keepalive:!!beacon,headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
+var ref=document.referrer||'';var fuente=q.get('utm_source')||(/tiktok/i.test(ref)?'tiktok':/instagram/i.test(ref)?'instagram':/facebook|fb\./i.test(ref)?'facebook':/google/i.test(ref)?'google':ref?'otro':'directo');
+var disp=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'movil':(/iPad|Tablet/i.test(navigator.userAgent)?'tablet':'escritorio');
+send('visita',location.pathname,{p_fuente:fuente,p_campania:q.get('utm_campaign'),p_ref:ref,p_disp:disp,p_pantalla:screen.width+'x'+screen.height,p_nuevo:nuevo});
+var marks=[25,50,75,100];window.addEventListener('scroll',function(){var h=document.documentElement,p=Math.min(100,Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100));if(p>maxS){maxS=p;while(marks.length&&p>=marks[0]){send('scroll',marks.shift()+'%')}}},{passive:true});
+if('IntersectionObserver' in window){var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target.id;sec=i;if(!seen[i]){seen[i]=1;send('seccion',i)}}})},{threshold:.35});
+['inicio','sistema','portafolio','semana','como','equipo','testimonios','cierre'].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
+document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var txt=(a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,50);var s=a.closest('[id]');var where=s?s.id:'';
+if(a.id==='fab')where='flotante';else if(a.closest('header'))where='menu';else if(a.closest('footer'))where='pie';
+var href=a.getAttribute('href')||'';var lbl=/wa\.me/.test(href)?'WhatsApp · '+where+' · '+txt:(href.charAt(0)==='#'?'Menú → '+href.slice(1):txt+(where?' · '+where:''));send('clic',lbl,null,true)},true);
+document.querySelectorAll('video[controls]').forEach(function(v){v.addEventListener('play',function(){var n=v.getAttribute('aria-label')||'video';send('video',n)})});
+setInterval(function(){if(document.visibilityState==='visible')send('ping')},10000);
+addEventListener('pagehide',function(){send('salida',sec,null,true)});
 })();
 </script>
 </body>

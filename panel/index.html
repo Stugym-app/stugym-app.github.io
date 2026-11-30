@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stugym · Panel</title>
+<link rel="icon" href="../web/a/logo-st-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#0a0a0a;font-family:'Inter Tight',Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}h1,h2,h3,p{margin:0}em{font-style:italic}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(244,244,244,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.02em}.logo img{height:28px}.logo small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#737373;border:1px solid #d4d4d4;border-radius:999px;padding:4px 10px;background:#fff}
+.tabs,.chips{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.chip{border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#0a0a0a;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.tab.on,.chip.on{background:#0a0a0a;color:#fff}
+.ghost{background:transparent;border:1px solid #d4d4d4;color:#525252}
+main{padding:12px 0 80px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#525252;font-weight:500}.live i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:p 2s infinite}
+@keyframes p{70%,100%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{background:#fff;border-radius:22px;padding:18px}
+.card.dk{background:#0a0a0a;color:#fff}
+.k small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#737373}
+.dk.k small{color:#8a8a8a}
+.k b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.1;margin-top:8px}
+.k span{display:block;font-size:13px;color:#737373;margin-top:4px}.dk.k span{color:#a3a3a3}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px}
+h3{font-size:16px;letter-spacing:-.01em;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}h3 small{font-size:12px;color:#8a8a8a;font-weight:500}
+.chart{width:100%;height:190px;display:block}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;align-items:center}
+.row .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .v{font-weight:600;font-variant-numeric:tabular-nums}
+.row .tr{grid-column:1/-1;height:6px;border-radius:999px;background:#f0f0f0;overflow:hidden}.row .tr i{display:block;height:100%;background:#0a0a0a;border-radius:999px}
+.dk .row .tr{background:#1f1f1f}.dk .row .tr i{background:#fff}
+.feed{display:flex;flex-direction:column;gap:2px;max-height:380px;overflow:auto}
+.ev{display:grid;grid-template-columns:58px 1fr;gap:10px;font-size:13.5px;padding:8px 0;border-bottom:1px solid #1a1a1a}.ev time{color:#737373;font-variant-numeric:tabular-nums}.ev em{font-style:normal;color:#8a8a8a}
+.ev .wa{color:#4ade80;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a;font-weight:600;padding:0 8px 8px}td{padding:9px 8px;border-top:1px solid #f0f0f0;white-space:nowrap}
+.tw{overflow-x:auto}
+.ok{display:inline-block;background:#0a0a0a;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
+.status{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.status b{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1}
+.pill{border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}.pos{background:#dcfce7;color:#166534}.neg{background:#fee2e2;color:#991b1b}.neu{background:#f0f0f0;color:#525252}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#737373}
+input,select{border:1px solid #e5e5e5;border-radius:12px;padding:11px 12px;background:#fafafa;color:#0a0a0a;font-size:15px;min-height:44px;width:100%}
+.btn{border:0;border-radius:999px;padding:12px 18px;background:#0a0a0a;color:#fff;font-weight:600;cursor:pointer;min-height:44px}
+.x{border:0;background:none;color:#a3a3a3;cursor:pointer;font-size:16px;padding:4px 8px}
+.hint{font-size:13px;color:#737373;line-height:1.5}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#login .card{width:100%;max-width:380px;padding:28px;display:flex;flex-direction:column;gap:14px}
+#login h1{font-size:30px;letter-spacing:-.04em;line-height:1.05}#login h1 em{color:#a3a3a3}
+.err{color:#b91c1c;font-size:14px;min-height:18px}
+.hide{display:none!important}
+.empty{font-size:14px;color:#8a8a8a;padding:8px 0}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="card" id="lf">
+    <img src="../web/a/logo-st-black.png" alt="Stugym" style="height:34px;width:auto;align-self:flex-start">
+    <h1>Panel de <em>Stugym.</em></h1>
+    <p class="hint">Entrá con el mismo correo y contraseña de la Mesa de Edición.</p>
+    <label>Correo<input type="email" id="em" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="err" id="lerr"></p>
+  </form>
+</section>
+
+<div id="app" class="hide">
+<header><div class="w">
+  <div class="logo"><img src="../web/a/logo-st-black.png" alt="">Stugym <small>Panel</small></div>
+  <div class="tabs"><button class="tab on" data-v="web">Web en vivo</button><button class="tab" data-v="ads">Publicidad y ganancia</button><button class="tab ghost" id="out">Salir</button></div>
+</div></header>
+<main class="w">
+  <div class="bar">
+    <div class="chips" id="rng"><button class="chip on" data-r="hoy">Hoy</button><button class="chip" data-r="7">7 días</button><button class="chip" data-r="30">30 días</button><button class="chip" data-r="todo">Todo</button></div>
+    <span class="live"><i></i><span id="upd">Actualizando…</span></span>
+  </div>
+
+  <section id="v-web">
+    <div class="grid kpis">
+      <div class="card dk k"><small>En la web ahora</small><b id="kNow">0</b><span>personas en este momento</span></div>
+      <div class="card k"><small>Visitas</small><b id="kVis">0</b><span id="kUni">0 personas distintas</span></div>
+      <div class="card k"><small>Tiempo promedio</small><b id="kTime">0s</b><span id="kMed">mediana 0s</span></div>
+      <div class="card k"><small>Scroll promedio</small><b id="kScr">0%</b><span>de la página</span></div>
+      <div class="card k"><small>Tocaron WhatsApp</small><b id="kWa">0</b><span id="kWaP">0% de las visitas</span></div>
+      <div class="card k"><small>Se fueron rápido</small><b id="kReb">0%</b><span>menos de 10 s sin bajar</span></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>Visitas <small id="serL">por día</small></h3><svg class="chart" id="chart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg><p class="hint" style="margin-top:8px">Barra clara: visitas · Barra negra: tocaron WhatsApp</p></div>
+      <div class="card"><h3>Hasta dónde llegan <small>% de visitas que vio cada sección</small></h3><div class="rows" id="fun"></div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>Qué botones tocan</h3><div class="rows" id="clk"></div></div>
+      <div class="card dk"><h3>Actividad en vivo <small>últimos movimientos</small></h3><div class="feed" id="feed"></div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>De dónde vienen</h3><div class="rows" id="src"></div></div>
+      <div class="card"><h3>Dispositivos</h3><div class="rows" id="dev"></div><h3 style="margin-top:22px">Testimonios reproducidos</h3><div class="rows" id="vid"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>Últimas visitas</h3><div class="tw"><table><thead><tr><th>Hora</th><th>Fuente</th><th>Dispositivo</th><th>Tiempo</th><th>Scroll</th><th>Llegó a</th><th>WhatsApp</th></tr></thead><tbody id="ses"></tbody></table></div></div>
+  </section>
+
+  <section id="v-ads" class="hide">
+    <div class="card dk status">
+      <div><p class="hint" style="color:#a3a3a3;margin-bottom:8px">Ganancia neta del período (ingresos − costo de editores − publicidad)</p><b id="net">$0</b></div>
+      <span class="pill neu" id="netP">Sin datos</span>
+    </div>
+    <div class="grid kpis" style="margin-top:12px">
+      <div class="card k"><small>Gasto en publicidad</small><b id="aG">$0</b><span id="aD">0 días cargados</span></div>
+      <div class="card k"><small>Costo por clic</small><b id="aCpc">—</b><span id="aCtr">CTR —</span></div>
+      <div class="card k"><small>Costo por WhatsApp</small><b id="aCpw">—</b><span id="aW">0 desde TikTok</span></div>
+      <div class="card k"><small>CPM</small><b id="aCpm">—</b><span>cada 1.000 impresiones</span></div>
+      <div class="card k"><small>Ingresos</small><b id="aI">$0</b><span id="aIc">0 clientes</span></div>
+      <div class="card k"><small>Retorno (ROAS)</small><b id="aR">—</b><span>por cada $1 en anuncios</span></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>Cargar día de publicidad</h3>
+        <form class="f" id="fa">
+          <label>Fecha<input type="date" name="fecha" required></label>
+          <label>Gasto (ARS)<input type="number" name="gasto_ars" step="0.01" min="0" required></label>
+          <label>Impresiones<input type="number" name="impresiones" min="0"></label>
+          <label>Clics<input type="number" name="clics" min="0"></label>
+          <label>Conversiones<input type="number" name="conversiones" min="0"></label>
+          <button class="btn">Guardar</button>
+        </form>
+        <p class="hint" style="margin-top:10px">Los sacás de Ads Manager. Si cargás una fecha que ya existe, se reemplaza.</p>
+        <div class="tw" style="margin-top:14px"><table><thead><tr><th>Fecha</th><th>Gasto</th><th>Impr.</th><th>Clics</th><th>CPC</th><th>Conv.</th><th></th></tr></thead><tbody id="tA"></tbody></table></div>
+      </div>
+      <div class="card"><h3>Cargar cliente cerrado</h3>
+        <form class="f" id="fi">
+          <label>Fecha<input type="date" name="fecha" required></label>
+          <label>Cliente<input name="cliente" required></label>
+          <label>Cobrado (ARS)<input type="number" name="monto_ars" step="0.01" min="0" required></label>
+          <label>Costo editores (ARS)<input type="number" name="costo_ars" step="0.01" min="0" value="0"></label>
+          <label>¿Vino de anuncios?<select name="de_anuncios"><option value="true">Sí</option><option value="false">No</option></select></label>
+          <button class="btn">Guardar</button>
+        </form>
+        <div class="tw" style="margin-top:14px"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Cobrado</th><th>Editores</th><th>Anuncios</th><th></th></tr></thead><tbody id="tI"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+(function(){
+var sb=supabase.createClient('https://tlfxokwehkjihbzpclxz.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsZnhva3dlaGtqaWhienBjbHh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTI1NzMsImV4cCI6MjExMDY2ODU3M30.nWMQm3I3vrSM6LmWY2RaihQFxhy1MCDwpwsW32NbkU8');
+var $=function(i){return document.getElementById(i)};
+var rng='hoy',view='web',timer=null;
+var SEC=[['inicio','Inicio'],['sistema','Sistema'],['portafolio','Portafolio'],['semana','Tu semana'],['como','Cómo funciona'],['equipo','Equipo'],['testimonios','Testimonios'],['cierre','Cierre final']];
+var SECN={};SEC.forEach(function(s){SECN[s[0]]=s[1]});
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ars(n){n=Math.round(n||0);return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('es-AR')}
+function dur(s){s=Math.round(s||0);return s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s'}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function hm(d){return new Date(d).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}
+function desde(){var d=new Date();if(rng==='hoy'){d.setHours(0,0,0,0)}else if(rng==='todo'){d=new Date('2020-01-01')}else{d.setHours(0,0,0,0);d.setDate(d.getDate()-(+rng-1))}return d}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function rows(el,list,total,fmt){el.innerHTML=list.length?list.map(function(x){var p=total?Math.max(2,Math.round(x.n/total*100)):0;return '<div class="row"><span class="lb">'+esc(x.l)+'</span><span class="v">'+(fmt?fmt(x):x.n)+'</span><span class="tr"><i style="width:'+p+'%"></i></span></div>'}).join(''):'<p class="empty">Todavía no hay datos.</p>'}
+
+// login
+async function start(){var u=(await sb.auth.getSession()).data.session;if(!u){show(false);return}
+  var a=await sb.rpc('es_admin');if(a.error||!a.data){await sb.auth.signOut();show(false);$('lerr').textContent='Esta cuenta no tiene acceso al panel.';return}
+  show(true);load();}
+function show(ok){$('login').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);clearInterval(timer);if(ok)timer=setInterval(load,8000)}
+$('lf').addEventListener('submit',async function(e){e.preventDefault();$('lerr').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('lerr').textContent='Correo o contraseña incorrectos.';return}start()});
+$('out').addEventListener('click',async function(){await sb.auth.signOut();show(false)});
+document.querySelectorAll('.tab[data-v]').forEach(function(b){b.addEventListener('click',function(){view=b.dataset.v;document.querySelectorAll('.tab[data-v]').forEach(function(x){x.classList.toggle('on',x===b)});$('v-web').classList.toggle('hide',view!=='web');$('v-ads').classList.toggle('hide',view!=='ads');load()})});
+document.querySelectorAll('#rng .chip').forEach(function(b){b.addEventListener('click',function(){rng=b.dataset.r;document.querySelectorAll('#rng .chip').forEach(function(x){x.classList.toggle('on',x===b)});load()})});
+
+var busy=false,last=null;
+async function load(){if(busy)return;busy=true;try{
+  var r=await sb.rpc('panel_resumen',{p_desde:desde().toISOString(),p_por_hora:rng==='hoy'});
+  if(r.error)throw r.error;last=r.data;
+  if(view==='web')await renderWeb(r.data);else await renderAds(r.data);
+  $('upd').textContent='Actualizado '+new Date().toLocaleTimeString('es-AR');
+}catch(e){$('upd').textContent='Sin conexión, reintentando…'}busy=false}
+
+async function renderWeb(d){
+  $('kNow').textContent=d.ahora;$('kVis').textContent=d.visitas;$('kUni').textContent=d.unicos+' personas distintas';
+  $('kTime').textContent=dur(d.tiempo_prom);$('kMed').textContent='mediana '+dur(d.tiempo_med);$('kScr').textContent=d.scroll_prom+'%';
+  $('kWa').textContent=d.whatsapp;$('kWaP').textContent=pct(d.whatsapp,d.visitas)+'% de las visitas';$('kReb').textContent=pct(d.rebote,d.visitas)+'%';
+  $('serL').textContent=rng==='hoy'?'por hora':'por día';chart(d.serie);
+  rows($('fun'),SEC.map(function(s){return{l:s[1],n:(d.secciones||{})[s[0]]||0}}),d.visitas,function(x){return pct(x.n,d.visitas)+'%'});
+  var cmax=(d.clics[0]||{}).n||0;rows($('clk'),d.clics.map(function(x){return{l:x.dato,n:x.n}}),cmax);
+  rows($('src'),d.fuentes.map(function(x){return{l:x.dato,n:x.n,wa:x.wa}}),d.visitas,function(x){return x.n+' · '+x.wa+' WA'});
+  rows($('dev'),d.dispositivos.map(function(x){return{l:x.dato==='movil'?'Celular':x.dato==='escritorio'?'Computadora':x.dato,n:x.n}}),d.visitas);
+  var vmax=(d.videos[0]||{}).n||0;rows($('vid'),d.videos.map(function(x){return{l:String(x.dato).replace('Testimonio de ',''),n:x.n}}),vmax);
+  var since=desde().toISOString();
+  var ev=await sb.from('web_eventos').select('tipo,dato,creado,sid,web_sesiones(fuente,dispositivo)').gte('creado',since).order('creado',{ascending:false}).limit(40);
+  var L={visita:'Entró a la web',scroll:'Bajó al',seccion:'Llegó a',clic:'Tocó',video:'Reprodujo',salida:'Se fue desde'};
+  $('feed').innerHTML=(ev.data||[]).length?(ev.data).map(function(e){var s=e.web_sesiones||{};var dato=e.tipo==='seccion'||e.tipo==='salida'?(SECN[e.dato]||e.dato):e.tipo==='visita'?'':e.dato;var wa=e.tipo==='clic'&&/^WhatsApp/.test(e.dato||'');
+    return '<div class="ev"><time>'+hm(e.creado)+'</time><span class="'+(wa?'wa':'')+'">'+(L[e.tipo]||e.tipo)+' '+esc(dato)+' <em>· '+esc(s.fuente||'')+' · '+esc(s.dispositivo==='movil'?'celular':s.dispositivo||'')+' · #'+esc(String(e.sid).slice(-4))+'</em></span></div>'}).join(''):'<p class="empty">Todavía no entró nadie en este período.</p>';
+  var ss=await sb.from('web_sesiones').select('*').gte('inicio',since).order('inicio',{ascending:false}).limit(25);
+  $('ses').innerHTML=(ss.data||[]).map(function(s){return '<tr><td>'+new Date(s.inicio).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</td><td>'+esc(s.fuente)+'</td><td>'+(s.dispositivo==='movil'?'Celular':s.dispositivo==='escritorio'?'Computadora':esc(s.dispositivo))+'</td><td>'+dur(s.duracion_s)+'</td><td>'+s.scroll_max+'%</td><td>'+esc(SECN[s.seccion_max]||'Inicio')+'</td><td>'+(s.whatsapp?'<span class="ok">Sí</span>':'—')+'</td></tr>'}).join('')||'<tr><td colspan="7" class="empty">Sin visitas todavía.</td></tr>';
+}
+function chart(serie){var svg=$('chart'),W=600,H=190,n=serie.length;if(!n){svg.innerHTML='<text x="300" y="100" text-anchor="middle" fill="#a3a3a3" font-size="14">Todavía no hay visitas</text>';return}
+  var max=Math.max.apply(null,serie.map(function(x){return x.n}))||1,bw=W/n,g='';
+  serie.forEach(function(x,i){var h=(x.n/max)*(H-34),hw=(x.wa/max)*(H-34),bx=i*bw+bw*.18,w=bw*.64;
+    g+='<rect x="'+bx+'" y="'+(H-20-h)+'" width="'+w+'" height="'+h+'" rx="5" fill="#e5e5e5"><title>'+x.k_label+': '+x.n+' visitas, '+x.wa+' WhatsApp</title></rect>';
+    if(hw>0)g+='<rect x="'+bx+'" y="'+(H-20-hw)+'" width="'+w+'" height="'+hw+'" rx="5" fill="#0a0a0a"/>';
+    if(n<=16||i%Math.ceil(n/12)===0)g+='<text x="'+(bx+w/2)+'" y="'+(H-5)+'" text-anchor="middle" font-size="11" fill="#8a8a8a">'+x.k_label+'</text>';
+    if(n<=16)g+='<text x="'+(bx+w/2)+'" y="'+(H-24-h)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#0a0a0a">'+x.n+'</text>'});
+  svg.innerHTML=g}
+
+async function renderAds(d){
+  var since=ymd(desde());
+  var a=await sb.from('publicidad').select('*').gte('fecha',since).order('fecha',{ascending:false});
+  var i=await sb.from('ingresos').select('*').gte('fecha',since).order('fecha',{ascending:false});
+  var A=a.data||[],I=i.data||[];
+  var g=0,im=0,cl=0;A.forEach(function(x){g+=+x.gasto_ars;im+=+(x.impresiones||0);cl+=+(x.clics||0)});
+  var inc=0,cost=0;I.forEach(function(x){inc+=+x.monto_ars;cost+=+x.costo_ars});
+  var incAds=0;I.forEach(function(x){if(x.de_anuncios)incAds+=+x.monto_ars});
+  var net=inc-cost-g;
+  $('net').textContent=ars(net);var p=$('netP');
+  if(!A.length&&!I.length){p.className='pill neu';p.textContent='Sin datos'}else if(net>=0){p.className='pill pos';p.textContent='Positivo'}else{p.className='pill neg';p.textContent='En pérdida'}
+  $('aG').textContent=ars(g);$('aD').textContent=A.length+(A.length===1?' día cargado':' días cargados');
+  $('aCpc').textContent=cl?ars(g/cl):'—';$('aCtr').textContent='CTR '+(im?(cl/im*100).toFixed(2)+'%':'—');
+  $('aCpw').textContent=d.whatsapp_tiktok?ars(g/d.whatsapp_tiktok):'—';$('aW').textContent=d.whatsapp_tiktok+' desde TikTok · '+d.visitas_tiktok+' visitas';
+  $('aCpm').textContent=im?ars(g/im*1000):'—';
+  $('aI').textContent=ars(inc);$('aIc').textContent=I.length+(I.length===1?' cliente':' clientes')+' · editores '+ars(cost);
+  $('aR').textContent=g?(incAds/g).toFixed(1)+'x':'—';
+  $('tA').innerHTML=A.map(function(x){return '<tr><td>'+x.fecha.split('-').reverse().join('/')+'</td><td>'+ars(x.gasto_ars)+'</td><td>'+(x.impresiones??'—')+'</td><td>'+(x.clics??'—')+'</td><td>'+(x.clics?ars(x.gasto_ars/x.clics):'—')+'</td><td>'+(x.conversiones??'—')+'</td><td><button class="x" data-del-a="'+x.fecha+'" title="Borrar">✕</button></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">Todavía no cargaste ningún día.</td></tr>';
+  $('tI').innerHTML=I.map(function(x){return '<tr><td>'+x.fecha.split('-').reverse().join('/')+'</td><td>'+esc(x.cliente)+'</td><td>'+ars(x.monto_ars)+'</td><td>'+ars(x.costo_ars)+'</td><td>'+(x.de_anuncios?'Sí':'No')+'</td><td><button class="x" data-del-i="'+x.id+'" title="Borrar">✕</button></td></tr>'}).join('')||'<tr><td colspan="6" class="empty">Todavía no cargaste clientes.</td></tr>';
+}
+document.addEventListener('click',async function(e){var b=e.target.closest('[data-del-a],[data-del-i]');if(!b)return;if(!confirm('¿Borrar esta fila?'))return;
+  if(b.dataset.delA)await sb.from('publicidad').delete().eq('fecha',b.dataset.delA);else await sb.from('ingresos').delete().eq('id',b.dataset.delI);load()});
+function today(){return ymd(new Date())}
+document.querySelectorAll('form.f input[type=date]').forEach(function(x){x.value=today()});
+function num(v){return v===''||v==null?null:+v}
+$('fa').addEventListener('submit',async function(e){e.preventDefault();var f=new FormData(e.target);var r=await sb.from('publicidad').upsert({fecha:f.get('fecha'),gasto_ars:num(f.get('gasto_ars')),impresiones:num(f.get('impresiones')),clics:num(f.get('clics')),conversiones:num(f.get('conversiones'))});if(r.error){alert('No se pudo guardar: '+r.error.message);return}e.target.reset();e.target.fecha.value=today();load()});
+$('fi').addEventListener('submit',async function(e){e.preventDefault();var f=new FormData(e.target);var r=await sb.from('ingresos').insert({fecha:f.get('fecha'),cliente:f.get('cliente'),monto_ars:num(f.get('monto_ars')),costo_ars:num(f.get('costo_ars'))||0,de_anuncios:f.get('de_anuncios')==='true'});if(r.error){alert('No se pudo guardar: '+r.error.message);return}e.target.reset();e.target.fecha.value=today();load()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load()});
+start();
+})();
+</script>
+</body>
+</html>
