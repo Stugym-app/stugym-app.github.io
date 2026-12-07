@@ -21,6 +21,21 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1787462025765435');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1787462025765435&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap">
 <style>
@@ -223,7 +238,7 @@ var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
 function play(v){if(!v.src)v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:'200px'});vids.forEach(function(v){io.observe(v)})}else vids.forEach(play);
 document.querySelectorAll('video[controls]').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video[controls]').forEach(function(o){if(o!==v)o.pause()})})});
-document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.addEventListener('click',function(){if(/pangle/i.test(document.referrer))return;try{ttq.track('Contact',{content_name:(a.textContent||'WhatsApp').trim()});ttq.track('ClickButton',{content_name:'WhatsApp'})}catch(e){}})});
+document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.addEventListener('click',function(){if(/pangle/i.test(document.referrer))return;try{if(window.fbq)fbq('track','Contact',{content_name:(a.textContent||'WhatsApp').trim()})}catch(e){}try{ttq.track('Contact',{content_name:(a.textContent||'WhatsApp').trim()});ttq.track('ClickButton',{content_name:'WhatsApp'})}catch(e){}})});
 })();
 </script>
 <script>
